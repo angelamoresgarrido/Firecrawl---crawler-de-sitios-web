@@ -856,7 +856,7 @@ print_r($results);
 - [Firecrawl Skill](https://docs.firecrawl.dev/sdks/cli)
 - [Firecrawl CLI Skills](https://github.com/firecrawl/cli#agent-skills)
 - [Firecrawl Workflows](https://github.com/firecrawl/firecrawl-workflows)
-- [Firecrawl MCP](https://github.com/mendableai/firecrawl-mcp-server)
+- [Firecrawl MCP](https://github.com/firecrawl/firecrawl-mcp-server)
 
 **Platforms**
 - [Lovable](https://docs.lovable.dev/integrations/firecrawl)
@@ -865,7 +865,7 @@ print_r($results);
 
 [View all integrations →](https://www.firecrawl.dev/integrations)
 
-**Missing your favorite tool?** [Open an issue](https://github.com/mendableai/firecrawl/issues) and let us know!
+**Missing your favorite tool?** [Open an issue](https://github.com/firecrawl/firecrawl/issues) and let us know!
 
 ---
 
