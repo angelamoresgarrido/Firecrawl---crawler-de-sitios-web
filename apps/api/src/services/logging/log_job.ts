@@ -186,6 +186,13 @@ type LoggedRequest = {
   target_hint: string;
   zeroDataRetention: boolean;
   api_key_id?: number | null;
+  /**
+   * Opaque per-operation id a gateway partner sent as `External-Request-Id`
+   * (see `lib/external-request-id.ts`). firebill fetches it off this row at
+   * settle time and echoes it to the partner as `operation_id` on their
+   * Pub/Sub billing event for this operation.
+   */
+  external_request_id?: string | null;
 };
 
 export async function logRequest(request: LoggedRequest) {
@@ -235,6 +242,10 @@ export async function logRequest(request: LoggedRequest) {
         ? new Date(Date.now() + 24 * 60 * 60 * 1000)
         : null,
       api_key_id: request.api_key_id ?? null,
+      // Not redacted under zero data retention: it is the partner's own
+      // operation id (billing attribution they asked for), not customer
+      // content — and the row is cleaned at dr_clean_by regardless.
+      external_request_id: sanitizeString(request.external_request_id ?? null),
     },
     true,
     logger,
