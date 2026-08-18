@@ -7,7 +7,7 @@ import { logger } from "./logger";
  * bug cannot push arbitrary payloads into the requests table and back out to
  * a partner's Pub/Sub topic.
  */
-const EXTERNAL_REQUEST_ID_MAX_BYTES = 2048;
+export const EXTERNAL_REQUEST_ID_MAX_BYTES = 2048;
 
 /**
  * The opaque per-operation id a gateway partner attached to this request, if
